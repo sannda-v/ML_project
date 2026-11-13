@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+.venv/
+venv/
+*.egg-info/
+results/figures/*.png
+!results/figures/.gitkeep
+report/*.pdf
+report/*.aux
+report/*.log
+report/*.out
