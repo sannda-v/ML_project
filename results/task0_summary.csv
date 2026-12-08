@@ -1,0 +1,3 @@
+model,n_terms,RMSE,MAE,R2
+OLS (all 15 terms),15,10.3939,8.0275,0.9996
+Final (4 terms),4,10.3587,8.063,0.9996
