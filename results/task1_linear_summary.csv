@@ -1,0 +1,4 @@
+model,n_feats,RMSE,MAE,R2
+OLS (raw),3,3.536,2.926,0.914
+OLS (engineered),11,0.911,0.684,0.994
+Ridge (engineered),11,0.909,0.679,0.994
