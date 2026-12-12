@@ -16,6 +16,7 @@ class FeedForwardNNScratch:
     def __init__(self, n_inputs, n_hidden=16, lr=1e-2, n_epochs=1000,
                  batch_size=32, l2=0.0, seed=0, verbose=False):
         rng = np.random.default_rng(seed)
+        self._rng = rng  # also used for mini-batch shuffling -> fully reproducible runs
         self.W1 = rng.normal(0, np.sqrt(2 / n_inputs), size=(n_inputs, n_hidden))
         self.b1 = np.zeros(n_hidden)
         self.W2 = rng.normal(0, np.sqrt(2 / n_hidden), size=(n_hidden, 1))
@@ -50,7 +51,7 @@ class FeedForwardNNScratch:
         best_params = None
 
         for epoch in range(self.n_epochs):
-            perm = np.random.permutation(n)
+            perm = self._rng.permutation(n)
             for start in range(0, n, self.batch_size):
                 idx = perm[start:start + self.batch_size]
                 xb, yb = X[idx], y[idx]
@@ -77,7 +78,8 @@ class FeedForwardNNScratch:
                 self.loss_history_.append((epoch, train_loss))
 
                 if X_val is not None:
-                    val_loss = float(np.mean((self.predict(X_val) - y_val) ** 2))
+                    y_val_flat = np.asarray(y_val, dtype=float).ravel()
+                    val_loss = float(np.mean((self.predict(X_val) - y_val_flat) ** 2))
                     if val_loss < best_val:
                         best_val = val_loss
                         best_params = (self.W1.copy(), self.b1.copy(),
@@ -91,6 +93,25 @@ class FeedForwardNNScratch:
         if best_params is not None:
             self.W1, self.b1, self.W2, self.b2 = best_params
         return self
+
+    def loss_and_gradients(self, X, y):
+        """Full-batch MSE loss (+ L2/2 penalty) and its analytic gradients.
+        Used by the finite-difference gradient check in tests/."""
+        X = np.asarray(X, dtype=float)
+        y = np.asarray(y, dtype=float).reshape(-1, 1)
+        m = X.shape[0]
+        z1, a1, z2 = self._forward(X)
+        loss = float(np.mean((z2 - y) ** 2)
+                     + 0.5 * self.l2 * (np.sum(self.W1 ** 2) + np.sum(self.W2 ** 2)))
+        d_out = (z2 - y) * (2 / m)
+        grads = {
+            "W2": a1.T @ d_out + self.l2 * self.W2,
+            "b2": d_out.sum(axis=0),
+        }
+        d_hidden = (d_out @ self.W2.T) * self._relu_grad(z1)
+        grads["W1"] = X.T @ d_hidden + self.l2 * self.W1
+        grads["b1"] = d_hidden.sum(axis=0)
+        return loss, grads
 
     def predict(self, X):
         X = np.asarray(X, dtype=float)

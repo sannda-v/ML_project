@@ -2,6 +2,6 @@ model,RMSE,MAE,R2
 Task1 Ridge (baseline),0.909,0.679,0.994
 M1 DecisionTree (scratch),1.341,1.063,0.988
 M1 DecisionTree (reference),1.605,1.226,0.982
-"M2 NN (scratch, tuned)",0.614,0.485,0.997
+"M2 NN (scratch, tuned)",0.652,0.511,0.997
 M2 NN (reference),0.767,0.601,0.996
-M3 RandomForest,0.898,0.709,0.994
+M3 RandomForest,0.905,0.714,0.994
