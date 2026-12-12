@@ -1,2 +1,2 @@
-model,feature_set,n_features,cv_RMSE,test_RMSE,test_MAE,test_R2
-M4 HistGradientBoosting,"raw+physics+rolling, no temperature",26,1.5114,1.5393,1.2114,0.9656
+model,RMSE,MAE,R2,CV_RMSE
+M4 HistGradientBoosting,1.6582,1.3093,0.9601,1.7677
