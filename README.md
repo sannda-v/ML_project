@@ -1,20 +1,5 @@
 # Machine Learning Exam Project 2026 — Pump Flow Prediction (w/ Grundfos)
 
-ITU Copenhagen, BSc Data Science, Fall 2026. Predicting pump flow rate `Q`
-from sensor measurements, in partnership with Grundfos.
-
-Deadline: **December 18, 2 pm** via Wiseflow. Report limit: **10 pages**
-(11pt font, 2cm margins), excluding front page.
-
-## Setup
-
-```bash
-pip install -r requirements.txt
-```
-
-Place `train1.csv`, `test1.csv` in `data/case1/` and `train2.csv`,
-`test2.csv` in `data/case2/` (already included in this repo).
-
 ## Repo structure
 
 ```
